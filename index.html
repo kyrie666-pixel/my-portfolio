@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jiaying Yang — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream:      #f5f0e8;
+    --parchment:  #ede5d4;
+    --sand:       #d6c9b0;
+    --terracotta: #b5603a;
+    --terra-light:#c97a56;
+    --brown:      #5c3d2e;
+    --dark:       #2e1f14;
+    --muted:      #8a7060;
+    --white:      #faf7f2;
+    --serif: 'Libre Baskerville', Georgia, serif;
+    --sans:  'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--dark);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 64px;
+    background: rgba(245,240,232,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--sand);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--dark);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+
+  .nav-links a {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative; z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 140px 64px 80px;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 32px;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(44px, 5.5vw, 76px);
+    font-weight: 400;
+    line-height: 1.12;
+    color: var(--dark);
+    margin-bottom: 28px;
+  }
+
+  h1 em { font-style: italic; color: var(--terracotta); }
+
+  .hero-desc {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 380px;
+    line-height: 1.9;
+    margin-bottom: 48px;
+  }
+
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+
+  .btn-fill {
+    background: var(--terracotta);
+    color: var(--white);
+    padding: 14px 30px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-fill:hover { background: var(--brown); transform: translateY(-2px); }
+
+  .btn-ghost {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--sand);
+    padding-bottom: 3px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--dark); border-color: var(--dark); }
+
+  .hero-right {
+    background: var(--parchment);
+    display: flex; align-items: flex-end; justify-content: center;
+    padding-top: 100px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-photo-frame {
+    width: 340px;
+    height: 460px;
+    background: var(--sand);
+    position: relative;
+    margin-bottom: 0;
+    box-shadow: inset 0 0 0 1px rgba(92,61,46,0.12);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hero-photo-frame::before {
+    content: '';
+    position: absolute; inset: 16px;
+    border: 1px solid rgba(92,61,46,0.15);
+    pointer-events: none;
+  }
+
+  .hero-photo-initials {
+    font-family: var(--serif);
+    font-size: 80px;
+    font-style: italic;
+    color: rgba(92,61,46,0.25);
+  }
+
+  .hero-photo-caption {
+    position: absolute; bottom: -1px; left: 0; right: 0;
+    background: var(--terracotta);
+    color: var(--white);
+    padding: 14px 20px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .hero-bg-num {
+    position: absolute;
+    bottom: -40px; right: -20px;
+    font-family: var(--serif);
+    font-size: 220px;
+    font-style: italic;
+    color: rgba(92,61,46,0.06);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 100px 64px;
+    position: relative; z-index: 1;
+  }
+
+  .section-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+
+  h2 em { font-style: italic; color: var(--terracotta); }
+
+  .divider {
+    width: 48px; height: 2px;
+    background: var(--terracotta);
+    margin: 20px 0 48px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--parchment); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+
+  .about-quote {
+    border-left: 3px solid var(--terracotta);
+    padding-left: 24px;
+    margin: 36px 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--brown);
+    line-height: 1.6;
+  }
+
+  .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border: 1px solid var(--sand);
+    color: var(--muted);
+    background: var(--cream);
+  }
+
+  .about-sidebar {}
+
+  .sidebar-card {
+    background: var(--cream);
+    padding: 32px;
+    border: 1px solid var(--sand);
+    margin-bottom: 16px;
+  }
+
+  .sidebar-card-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 16px;
+  }
+
+  .sidebar-stat {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--parchment);
+  }
+
+  .sidebar-stat:last-child { border-bottom: none; }
+
+  .stat-name {
+    font-size: 13px; color: var(--muted); font-weight: 300;
+  }
+
+  .stat-val {
+    font-family: var(--serif);
+    font-size: 15px;
+    color: var(--dark);
+    font-style: italic;
+  }
+
+  /* ── SKILLS ── */
+  #skills {}
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .skill-card {
+    background: var(--parchment);
+    padding: 40px 32px;
+    border: 1px solid transparent;
+    transition: background 0.25s, border-color 0.25s;
+    cursor: default;
+  }
+
+  .skill-card:hover {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+  }
+
+  .skill-card:hover .skill-num,
+  .skill-card:hover .skill-name,
+  .skill-card:hover .skill-desc { color: rgba(250,247,242,0.9); }
+
+  .skill-num {
+    font-family: var(--serif);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--sand);
+    margin-bottom: 20px;
+    display: block;
+    transition: color 0.25s;
+  }
+
+  .skill-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--dark);
+    margin-bottom: 12px;
+    transition: color 0.25s;
+  }
+
+  .skill-desc {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.75;
+    transition: color 0.25s;
+  }
+
+  /* ── LANGUAGES ── */
+  #languages { background: var(--dark); }
+
+  #languages .section-tag { color: var(--terra-light); }
+  #languages h2 { color: var(--cream); }
+  #languages h2 em { color: var(--terra-light); }
+  #languages .divider { background: var(--terra-light); }
+
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .lang-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 40px 28px;
+    transition: background 0.25s;
+  }
+
+  .lang-card:hover { background: rgba(181,96,58,0.2); border-color: var(--terracotta); }
+
+  .lang-name {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+
+  .lang-native {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--terra-light);
+    margin-bottom: 24px;
+  }
+
+  .lang-bar-bg {
+    height: 3px;
+    background: rgba(255,255,255,0.1);
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  .lang-bar-fill {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    background: var(--terracotta);
+    transition: width 1.4s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .lang-desc {
+    font-size: 12px;
+    color: rgba(245,240,232,0.4);
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--parchment); }
+
+  .projects-list { display: flex; flex-direction: column; gap: 2px; }
+
+  .project-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 200px 48px;
+    align-items: center;
+    gap: 32px;
+    padding: 36px 40px;
+    background: var(--cream);
+    border: 1px solid transparent;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .project-row:hover {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+  }
+
+  .project-row:hover .proj-num,
+  .project-row:hover .proj-title,
+  .project-row:hover .proj-type,
+  .project-row:hover .proj-year,
+  .project-row:hover .proj-arrow { color: var(--cream); }
+
+  .proj-num {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-style: italic;
+    color: var(--sand);
+    transition: color 0.2s;
+  }
+
+  .proj-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--dark);
+    margin-bottom: 4px;
+    transition: color 0.2s;
+  }
+
+  .proj-type {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .proj-year {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+    text-align: right;
+    transition: color 0.2s;
+  }
+
+  .proj-arrow {
+    font-size: 20px;
+    color: var(--sand);
+    text-align: right;
+    transition: color 0.2s, transform 0.2s;
+  }
+
+  .project-row:hover .proj-arrow { transform: translateX(4px); }
+
+  /* ── CONTACT ── */
+  #contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+    min-height: 60vh;
+  }
+
+  .contact-left {
+    background: var(--terracotta);
+    padding: 100px 64px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .contact-left .section-tag { color: rgba(250,247,242,0.6); }
+  .contact-left h2 { color: var(--white); font-size: clamp(32px, 4vw, 52px); }
+  .contact-left h2 em { color: rgba(250,247,242,0.7); }
+  .contact-left .divider { background: rgba(250,247,242,0.3); }
+
+  .contact-desc {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(250,247,242,0.75);
+    line-height: 1.85;
+  }
+
+  .contact-right {
+    background: var(--dark);
+    padding: 100px 64px;
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 32px;
+  }
+
+  .contact-item {
+    display: flex; flex-direction: column; gap: 4px;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding-bottom: 28px;
+    transition: opacity 0.2s;
+  }
+
+  .contact-item:hover { opacity: 0.7; }
+
+  .contact-item-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terra-light);
+  }
+
+  .contact-item-val {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--cream);
+    font-style: italic;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 28px 64px;
+    display: flex; justify-content: space-between; align-items: center;
+    position: relative; z-index: 1;
+  }
+
+  .footer-name {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-style: italic;
+    color: rgba(245,240,232,0.4);
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.2);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 120px 24px 72px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .lang-grid { grid-template-columns: 1fr 1fr; }
+    .project-row { grid-template-columns: 48px 1fr 40px; }
+    .proj-year { display: none; }
+    #contact { grid-template-columns: 1fr; }
+    .contact-left, .contact-right { padding: 72px 24px; }
+    footer { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">Jiaying Yang</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#languages">Languages</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Marketing & Language Specialist</div>
+    <h1>Jiaying<br><em>Yang.</em></h1>
+    <p class="hero-desc">
+      Building authentic connections between brands and people — across cultures, markets, and languages.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-fill">View Work</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-frame">
+      <div class="hero-photo-initials">JY</div>
+      <div class="hero-photo-caption">Jiaying Yang — Portfolio 2026</div>
+    </div>
+    <div class="hero-bg-num">JY</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="section-tag">01 — About Me</div>
+      <h2>The story<br>behind the <em>work.</em></h2>
+      <div class="divider"></div>
+      <p class="about-text">
+        I'm a marketing and language professional driven by a simple belief: the right words, in the right language, can move people to act.
+      </p>
+      <p class="about-text">
+        My background spans strategic marketing, content creation, and cross-cultural communication — giving me a rare ability to think globally while writing locally.
+      </p>
+      <div class="about-quote">
+        "Great marketing doesn't translate — it transforms."
+      </div>
+      <p class="about-text">
+        Whether I'm developing a campaign strategy or localizing a brand for a new market, I bring clarity, cultural sensitivity, and creative rigor to everything I do.
+      </p>
+      <div class="about-tags">
+        <span class="tag">Marketing Strategy</span>
+        <span class="tag">Content Creation</span>
+        <span class="tag">Cross-Cultural Comms</span>
+        <span class="tag">Copywriting</span>
+        <span class="tag">Brand Storytelling</span>
+        <span class="tag">Localization</span>
+      </div>
+    </div>
+    <div class="about-sidebar reveal">
+      <div class="sidebar-card">
+        <div class="sidebar-card-label">At a Glance</div>
+        <div class="sidebar-stat">
+          <span class="stat-name">Specialization</span>
+          <span class="stat-val">Marketing & Language</span>
+        </div>
+        <div class="sidebar-stat">
+          <span class="stat-name">Languages</span>
+          <span class="stat-val">3+ spoken</span>
+        </div>
+        <div class="sidebar-stat">
+          <span class="stat-name">Focus</span>
+          <span class="stat-val">Cross-cultural brands</span>
+        </div>
+        <div class="sidebar-stat">
+          <span class="stat-name">Based in</span>
+          <span class="stat-val">Your Location</span>
+        </div>
+        <div class="sidebar-stat">
+          <span class="stat-name">Available for</span>
+          <span class="stat-val">Full-time / Freelance</span>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-card-label">Education</div>
+        <div class="sidebar-stat">
+          <span class="stat-name">Degree / Programme</span>
+          <span class="stat-val">Your University</span>
+        </div>
+        <div class="sidebar-stat">
+          <span class="stat-name">Year</span>
+          <span class="stat-val">20XX</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag reveal">02 — Skills</div>
+  <h2 class="reveal">What I do<br><em>best.</em></h2>
+  <div class="divider reveal"></div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <span class="skill-num">01</span>
+      <div class="skill-name">Marketing Strategy</div>
+      <p class="skill-desc">Campaign planning, audience research, and go-to-market strategies built for measurable impact.</p>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-num">02</span>
+      <div class="skill-name">Content & Copywriting</div>
+      <p class="skill-desc">Compelling, on-brand copy for social, email, campaigns, and everything in between.</p>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-num">03</span>
+      <div class="skill-name">Social Media</div>
+      <p class="skill-desc">Platform strategy, content calendars, community management, and performance analytics.</p>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-num">04</span>
+      <div class="skill-name">Brand Storytelling</div>
+      <p class="skill-desc">Voice development, messaging frameworks, and narratives that build lasting brand equity.</p>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-num">05</span>
+      <div class="skill-name">Cross-Cultural Comms</div>
+      <p class="skill-desc">Making your brand feel native — not just translated — across cultures and markets.</p>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-num">06</span>
+      <div class="skill-name">Localization</div>
+      <p class="skill-desc">Adapting content with cultural nuance so meaning — not just words — carries through.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section id="languages">
+  <div class="section-tag reveal">03 — Languages</div>
+  <h2 class="reveal">Speaking the<br>world's <em>languages.</em></h2>
+  <div class="divider reveal"></div>
+  <div class="lang-grid">
+    <div class="lang-card reveal">
+      <div class="lang-name">Chinese</div>
+      <div class="lang-native">Native</div>
+      <div class="lang-bar-bg"><div class="lang-bar-fill" data-w="100"></div></div>
+      <div class="lang-desc">Mandarin — mother tongue</div>
+    </div>
+    <div class="lang-card reveal">
+      <div class="lang-name">English</div>
+      <div class="lang-native">Fluent</div>
+      <div class="lang-bar-bg"><div class="lang-bar-fill" data-w="92"></div></div>
+      <div class="lang-desc">Professional proficiency</div>
+    </div>
+    <div class="lang-card reveal">
+      <div class="lang-name">+ Language</div>
+      <div class="lang-native">Add yours</div>
+      <div class="lang-bar-bg"><div class="lang-bar-fill" data-w="70"></div></div>
+      <div class="lang-desc">Update with your level</div>
+    </div>
+    <div class="lang-card reveal">
+      <div class="lang-name">+ Language</div>
+      <div class="lang-native">Add yours</div>
+      <div class="lang-bar-bg"><div class="lang-bar-fill" data-w="50"></div></div>
+      <div class="lang-desc">Update with your level</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag reveal">04 — Projects</div>
+  <h2 class="reveal">Selected<br><em>work.</em></h2>
+  <div class="divider reveal"></div>
+  <div class="projects-list">
+    <a href="#" class="project-row reveal">
+      <div class="proj-num">01</div>
+      <div>
+        <div class="proj-title">Brand Campaign — [Project Name]</div>
+        <div class="proj-type">Marketing Strategy · Content</div>
+      </div>
+      <div class="proj-year">2026</div>
+      <div class="proj-arrow">→</div>
+    </a>
+    <a href="#" class="project-row reveal">
+      <div class="proj-num">02</div>
+      <div>
+        <div class="proj-title">Social Media Growth — [Project Name]</div>
+        <div class="proj-type">Social Media · Analytics</div>
+      </div>
+      <div class="proj-year">2025</div>
+      <div class="proj-arrow">→</div>
+    </a>
+    <a href="#" class="project-row reveal">
+      <div class="proj-num">03</div>
+      <div>
+        <div class="proj-title">Localization Project — [Project Name]</div>
+        <div class="proj-type">Translation · Cross-Cultural</div>
+      </div>
+      <div class="proj-year">2025</div>
+      <div class="proj-arrow">→</div>
+    </a>
+    <a href="#" class="project-row reveal">
+      <div class="proj-num">04</div>
+      <div>
+        <div class="proj-title">Content Strategy — [Project Name]</div>
+        <div class="proj-type">Copywriting · Brand Storytelling</div>
+      </div>
+      <div class="proj-year">2024</div>
+      <div class="proj-arrow">→</div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left reveal">
+    <div class="section-tag">05 — Contact</div>
+    <h2>Let's work<br><em>together.</em></h2>
+    <div class="divider"></div>
+    <p class="contact-desc">
+      Open to marketing roles, freelance projects, and cross-cultural collaborations. I'd love to hear about what you're building.
+    </p>
+  </div>
+  <div class="contact-right reveal">
+    <a href="mailto:your@email.com" class="contact-item">
+      <span class="contact-item-label">Email</span>
+      <span class="contact-item-val">your@email.com</span>
+    </a>
+    <a href="https://linkedin.com/in/yourprofile" target="_blank" class="contact-item">
+      <span class="contact-item-label">LinkedIn</span>
+      <span class="contact-item-val">linkedin.com/in/jiayingyang</span>
+    </a>
+    <a href="#" class="contact-item">
+      <span class="contact-item-label">Resume</span>
+      <span class="contact-item-val">Download CV →</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Jiaying Yang</div>
+  <div class="footer-copy">© 2026 · All rights reserved</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => obs.observe(el));
+
+  // Language bars
+  const bars = document.querySelectorAll('.lang-bar-fill');
+  const bObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.dataset.w + '%';
+        bObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => { b.style.width = '0'; bObs.observe(b); });
+</script>
+</body>
+</html>
